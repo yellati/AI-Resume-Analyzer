@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>History | AI Resume Analyzer</title>
+
+    <link
+        rel="stylesheet"
+        href="../css/history.css">
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="dashboard-header">
+
+        <div>
+
+            <h1>
+                AI Resume Analyzer
+            </h1>
+
+            <p>
+                Resume Analysis History
+            </p>
+
+        </div>
+
+
+        <div class="header-actions">
+
+            <button
+                type="button"
+                id="dashboardButton">
+
+                Back to Dashboard
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- MAIN -->
+
+    <main class="history-container">
+
+        <section class="history-card">
+
+            <div class="history-title">
+
+                <div>
+
+                    <h2>
+                        Analysis History
+                    </h2>
+
+                    <p>
+                        View your previous resume analysis results.
+                    </p>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    id="clearHistoryButton"
+                    class="danger-button">
+
+                    Clear History
+
+                </button>
+
+            </div>
+
+
+            <!-- HISTORY LIST -->
+
+            <div id="historyList">
+
+                <p class="empty-message">
+                    No analysis history found.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="../js/history.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,202 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f3f6fa;
+    color: #102a43;
+}
+
+
+/* HEADER */
+
+.analysis-header {
+    background: white;
+    padding: 25px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.analysis-header h1 {
+    margin: 0;
+    font-size: 32px;
+}
+
+.analysis-header p {
+    margin: 8px 0 0;
+    color: #58708a;
+    font-size: 18px;
+}
+
+
+#dashboardButton {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#dashboardButton:hover {
+    background: #1d4ed8;
+}
+
+
+/* MAIN */
+
+.analysis-container {
+    width: 85%;
+    max-width: 1200px;
+    margin: 40px auto;
+}
+
+
+/* CARD */
+
+.analysis-card {
+    background: white;
+    border-radius: 18px;
+    padding: 30px;
+    margin-bottom: 25px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.07);
+}
+
+.analysis-card h2 {
+    margin-top: 0;
+    font-size: 25px;
+}
+
+
+/* SCORE */
+
+.score-card {
+    text-align: center;
+}
+
+.match-score {
+    font-size: 60px;
+    font-weight: bold;
+    color: #16a34a;
+    margin-top: 20px;
+}
+
+
+/* KEYWORDS */
+
+.keyword-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.keyword {
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.keyword.matched {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.keyword.missing {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+
+/* RECOMMENDATIONS */
+
+#recommendations {
+    padding-left: 25px;
+}
+
+#recommendations li {
+    margin-bottom: 12px;
+    line-height: 1.5;
+}
+
+
+/* DETAILS */
+
+.details {
+    display: flex;
+    gap: 50px;
+}
+
+.details p {
+    font-size: 18px;
+}
+
+
+/* ERROR */
+
+.error-card {
+    border-left: 5px solid red;
+}
+
+#errorMessage {
+    color: red;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+
+    .analysis-header {
+        padding: 20px;
+        flex-direction: column;
+        gap: 20px;
+        align-items: flex-start;
+    }
+
+    .analysis-container {
+        width: 94%;
+    }
+
+    .details {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+}
+/* =====================================================
+   ATS SCORE COLORS - FINAL OVERRIDE
+===================================================== */
+
+.match-score.low-score {
+    color: #dc2626 !important;
+}
+
+.match-score.medium-score {
+    color: #d97706 !important;
+}
+
+.match-score.high-score {
+    color: #16a34a !important;
+}
+
+
+/* Progress bar */
+
+.score-progress-bar.low-progress {
+    background: #dc2626 !important;
+}
+
+.score-progress-bar.medium-progress {
+    background: #d97706 !important;
+}
+
+.score-progress-bar.high-progress {
+    background: #16a34a !important;
+}

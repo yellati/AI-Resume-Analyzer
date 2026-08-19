@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | AI Resume Analyzer</title>
+
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="dashboard-header">
+
+        <div>
+            <h1>AI Resume Analyzer</h1>
+            <p>Analyze your resume against a job description</p>
+        </div>
+
+        <div class="header-actions">
+
+            <span id="userName">Welcome</span>
+
+            <button type="button" id="logoutButton">
+                Logout
+            </button>
+            <button
+                type="button"
+                id="historyButton">
+
+                History
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- MAIN -->
+    <main class="dashboard-container">
+
+        <!-- RESUME UPLOAD -->
+        <section class="dashboard-card">
+
+            <h2>Upload Your Resume</h2>
+
+            <p class="section-description">
+                Upload your resume in PDF or DOCX format.
+            </p>
+
+            <div class="upload-area">
+
+                <!-- FILE INPUT -->
+                <input
+                    type="file"
+                    id="resumeFile"
+                    accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+
+                <!-- BUTTON -->
+                <label for="resumeFile" class="choose-button">
+                    Choose Resume
+                </label>
+
+                <!-- SELECTED FILE -->
+                <p id="selectedFile">
+                    No file selected
+                </p>
+
+            </div>
+
+
+            <!-- UPLOAD BUTTON -->
+            <button
+                type="button"
+                id="uploadButton"
+                class="primary-button">
+
+                Upload Resume
+
+            </button>
+
+
+            <!-- UPLOAD MESSAGE -->
+            <p
+                id="uploadMessage"
+                class="message">
+            </p>
+
+        </section>
+
+
+        <!-- JOB DESCRIPTION -->
+        <section class="dashboard-card">
+
+            <h2>Job Description</h2>
+
+            <p class="section-description">
+                Paste the job description you want to compare
+                against your resume.
+            </p>
+
+            <textarea
+                id="jobDescription"
+                rows="12"
+                placeholder="Paste the job description here...">
+            </textarea>
+
+        </section>
+
+
+        <!-- ANALYZE -->
+        <section class="dashboard-card analyze-card">
+
+            <h2>Ready to Analyze?</h2>
+
+            <p>
+                Upload your resume and enter a job description
+                to start the analysis.
+            </p>
+
+            <button
+                type="button"
+                id="analyzeButton"
+                class="analyze-button"
+                disabled>
+
+                Analyze Resume
+
+            </button>
+
+            <p
+                id="analyzeMessage"
+                class="message">
+            </p>
+
+        </section>
+
+
+        <!-- EXTRACTED TEXT -->
+        <section class="dashboard-card">
+
+            <h2>Extracted Resume Text</h2>
+
+            <pre id="resumeText">No resume uploaded yet.</pre>
+
+        </section>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="../js/dashboard.js"></script>
+
+</body>
+
+</html>

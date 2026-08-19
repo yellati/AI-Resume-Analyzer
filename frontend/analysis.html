@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Resume Analysis | AI Resume Analyzer</title>
+
+    <link
+        rel="stylesheet"
+        href="../css/analysis.css">
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         HEADER
+    ====================================================== -->
+
+    <header class="analysis-header">
+
+        <div>
+
+            <h1>
+                AI Resume Analyzer
+            </h1>
+
+            <p>
+                Resume Analysis Result
+            </p>
+
+        </div>
+
+
+        <button
+            type="button"
+            id="dashboardButton">
+
+            Back to Dashboard
+
+        </button>
+
+    </header>
+
+
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+    <main class="analysis-container">
+
+
+        <!-- =================================================
+             STATUS
+        ================================================== -->
+
+        <section class="analysis-card">
+
+            <h2>
+                Resume Analysis
+            </h2>
+
+            <p id="analysisStatus">
+                Loading analysis...
+            </p>
+
+        </section>
+
+
+
+        <!-- =================================================
+             ATS SCORE
+        ================================================== -->
+
+        <section
+            class="analysis-card score-card">
+
+            <h2>
+                ATS / Skill Match Score
+            </h2>
+
+
+            <!-- SCORE -->
+
+            <div
+                id="matchScore"
+                class="match-score">
+
+                0%
+
+            </div>
+
+
+            <!-- SCORE STATUS -->
+
+            <p
+                id="scoreStatus"
+                class="score-status">
+
+                Calculating...
+
+            </p>
+
+
+            <!-- PROGRESS BAR -->
+
+            <div class="score-progress">
+
+                <div
+                    id="scoreProgress"
+                    class="score-progress-bar"
+                    style="width: 0%;">
+
+                </div>
+
+            </div>
+
+
+            <!-- SCORE DETAILS -->
+
+            <div class="score-details">
+
+
+                <!-- REQUIRED -->
+
+                <div class="score-detail-box">
+
+                    <span
+                        id="requiredSkillCount"
+                        class="score-detail-number">
+
+                        0
+
+                    </span>
+
+                    <span class="score-detail-label">
+
+                        Required Skills
+
+                    </span>
+
+                </div>
+
+
+
+                <!-- MATCHED -->
+
+                <div class="score-detail-box">
+
+                    <span
+                        id="matchedSkillCount"
+                        class="score-detail-number">
+
+                        0
+
+                    </span>
+
+                    <span class="score-detail-label">
+
+                        Matched Skills
+
+                    </span>
+
+                </div>
+
+
+
+                <!-- MISSING -->
+
+                <div class="score-detail-box">
+
+                    <span
+                        id="missingSkillCount"
+                        class="score-detail-number">
+
+                        0
+
+                    </span>
+
+                    <span class="score-detail-label">
+
+                        Missing Skills
+
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- SCORE EXPLANATION -->
+
+            <p
+                id="scoreExplanation"
+                class="score-explanation">
+
+                Your ATS score will appear here.
+
+            </p>
+
+        </section>
+
+
+
+        <!-- =================================================
+             RESUME SKILLS
+        ================================================== -->
+
+        <section class="analysis-card">
+
+            <h2>
+                Skills Found in Resume
+            </h2>
+
+
+            <div
+                id="resumeSkills"
+                class="keyword-container">
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             JOB SKILLS
+        ================================================== -->
+
+        <section class="analysis-card">
+
+            <h2>
+                Skills Required by Job
+            </h2>
+
+
+            <div
+                id="jobSkills"
+                class="keyword-container">
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             MATCHED SKILLS
+        ================================================== -->
+
+        <section class="analysis-card">
+
+            <h2>
+                Matched Skills
+            </h2>
+
+
+            <div
+                id="matchedSkills"
+                class="keyword-container">
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             MISSING SKILLS
+        ================================================== -->
+
+        <section class="analysis-card">
+
+            <h2>
+                Missing Skills
+            </h2>
+
+
+            <div
+                id="missingSkills"
+                class="keyword-container">
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             MATCHED KEYWORDS
+        ================================================== -->
+
+        <section class="analysis-card">
+
+            <h2>
+                Matched Keywords
+            </h2>
+
+
+            <div
+                id="matchedKeywords"
+                class="keyword-container">
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             MISSING KEYWORDS
+        ================================================== -->
+
+        <section class="analysis-card">
+
+            <h2>
+                Missing Keywords
+            </h2>
+
+
+            <div
+                id="missingKeywords"
+                class="keyword-container">
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             RECOMMENDATIONS
+        ================================================== -->
+
+        <section class="analysis-card">
+
+            <h2>
+                Recommendations
+            </h2>
+
+
+            <ul id="recommendations">
+
+            </ul>
+
+        </section>
+
+
+
+        <!-- =================================================
+             ANALYSIS DETAILS
+        ================================================== -->
+
+        <section class="analysis-card">
+
+            <h2>
+                Analysis Details
+            </h2>
+
+
+            <div class="details">
+
+
+                <!-- RESUME WORDS -->
+
+                <p>
+
+                    Resume Words:
+
+                    <strong
+                        id="resumeWordCount">
+
+                        0
+
+                    </strong>
+
+                </p>
+
+
+
+                <!-- JOB WORDS -->
+
+                <p>
+
+                    Job Description Words:
+
+                    <strong
+                        id="jobWordCount">
+
+                        0
+
+                    </strong>
+
+                </p>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             ERROR
+        ================================================== -->
+
+        <section
+            id="errorSection"
+            class="analysis-card error-card"
+            style="display: none;">
+
+            <h2>
+                Analysis Error
+            </h2>
+
+
+            <p
+                id="errorMessage">
+
+            </p>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ====================================================== -->
+
+    <script src="../js/analysis.js"></script>
+
+
+</body>
+
+</html>
